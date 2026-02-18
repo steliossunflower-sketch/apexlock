@@ -1,0 +1,40 @@
+# ApexLock default configuration
+# Override via environment variables (APEXLOCK_*)
+
+pipeline:
+  num_claims: 5
+  top_k_passages: 5
+  abstention_threshold: 0.6
+  confidence_k: 10.0  # sigmoid sensitivity
+
+scoring:
+  weights: [0.4, 0.3, 0.2, 0.1]  # support, -contradiction, consensus, plugin
+
+pruning:
+  triangular: true
+  max_iterations: 10
+  phi: 1.61803398875
+
+retrieval:
+  bm25_weight: 0.5
+  embedding_weight: 0.5
+  cross_encoder_model: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+
+verification:
+  nli_model: "microsoft/deberta-v3-base-mnli"
+
+adapters:
+  llm:
+    provider: "openai"  # openai, anthropic, ollama
+    model: "gpt-4o-mini"
+  embeddings:
+    model: "sentence-transformers/all-MiniLM-L6-v2"
+  nli:
+    model: "microsoft/deberta-v3-base-mnli"
+
+receipt:
+  signature_algorithm: "hmac"  # hmac or ed25519
+
+plugins:
+  enabled: []  # pii, date_regex, math

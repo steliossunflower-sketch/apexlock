@@ -1,0 +1,31 @@
+# ApexLock - Verification layer for LLM outputs
+# Core
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+pyyaml>=6.0.0
+
+# LLM adapters
+openai>=1.0.0
+anthropic>=0.18.0
+
+# Retrieval
+rank-bm25>=0.2.2
+sentence-transformers>=2.2.0
+
+# NLI / Transformers
+transformers>=4.36.0
+torch>=2.0.0
+accelerate>=0.25.0
+
+# UI
+streamlit>=1.29.0
+
+# Utils
+httpx>=0.26.0
+python-multipart>=0.0.6
+python-dotenv>=1.0.0
+
+# Optional (benchmarks)
+scipy>=1.10.0

@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - APEXLOCK_LLM_PROVIDER=${APEXLOCK_LLM_PROVIDER:-openai}
+      - APEXLOCK_LLM_MODEL=${APEXLOCK_LLM_MODEL:-gpt-4o-mini}
+      - APEXLOCK_REGISTRY_PUSH=${APEXLOCK_REGISTRY_PUSH:-false}
+      - APEXLOCK_INSTANCE_ID=${APEXLOCK_INSTANCE_ID:-default}
+      - APEXLOCK_CALLBACK_URL=${APEXLOCK_CALLBACK_URL:-}
+    volumes:
+      - ./config:/app/config:ro
+
+  ui:
+    build: .
+    command: streamlit run apexlock/ui/app.py --server.port 8501 --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - APEXLOCK_LLM_PROVIDER=${APEXLOCK_LLM_PROVIDER:-openai}
+    depends_on:
+      - api

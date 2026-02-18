@@ -1,0 +1,1 @@
+"""ApexLock FastAPI service."""
